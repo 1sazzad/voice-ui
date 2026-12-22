@@ -1,0 +1,101 @@
+/* Standalone Voice Agent Page */
+
+.ai-voice-page.standalone-voice-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+
+    padding: 32px 20px;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 15%,
+            rgba(16, 185, 129, 0.16),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 85%,
+            rgba(5, 150, 105, 0.14),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #f0fdf4,
+            #ffffff 50%,
+            #ecfdf5
+        );
+}
+
+/* Heading */
+
+.standalone-voice-heading {
+    text-align: center;
+}
+
+.standalone-voice-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    margin-bottom: 14px;
+
+    border: 1px solid rgba(5, 150, 105, 0.25);
+    border-radius: 100px;
+
+    background: rgba(16, 185, 129, 0.08);
+    color: #047857;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.standalone-voice-page .standalone-voice-heading h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.standalone-voice-page .standalone-voice-heading p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* Widget */
+
+.standalone-voice-page .voice-widget {
+    width: 100%;
+    max-width: 360px;
+    flex-shrink: 0;
+
+    box-shadow:
+        0 0 80px rgba(16, 185, 129, 0.12),
+        0 25px 60px rgba(15, 23, 42, 0.10);
+}
+
+/* Footer */
+
+.standalone-voice-footer {
+    font-size: 12px;
+    color: #718b85;
+    letter-spacing: 0.5px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 480px) {
+    .ai-voice-page.standalone-voice-page {
+        padding: 20px 14px;
+        gap: 18px;
+    }
+
+    .standalone-voice-page .voice-widget {
+        max-width: 100%;
+    }
+}
