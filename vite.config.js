@@ -7,5 +7,6 @@ loadEnv() // so the /api handlers see ADMIN_USERNAME etc. during `npm run dev`
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  base: "/",
   plugins: [react(), devApi()],
 })
