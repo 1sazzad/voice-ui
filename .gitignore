@@ -26,4 +26,4 @@ dist-ssr
 # local order storage + env
 .env
 .env.local
-data
+/data/
