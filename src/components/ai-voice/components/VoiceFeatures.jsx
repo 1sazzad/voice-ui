@@ -20,12 +20,14 @@ const VoiceFeatures = () => {
   ];
 
   return (
-    <section className="voice-features">
-      <VoiceSectionTitle
-        light="Everything Your AI"
-        bold="Voice Agent Needs"
-        subtitle="From natural conversations to intelligent customer engagement, everything your business needs to deliver exceptional voice experiences."
-      />
+    <section id="features" className="voice-features">
+      <div className="voice-features-heading">
+        <VoiceSectionTitle
+          light="Everything Your AI"
+          bold="Voice Agent Needs"
+          subtitle="From natural conversations to intelligent customer engagement, everything your business needs to deliver exceptional voice experiences."
+        />
+      </div>
       <div className="voice-features-grid">
         {items.map(([Icon, title]) => (
           <div className="voice-feature-item" key={title}>

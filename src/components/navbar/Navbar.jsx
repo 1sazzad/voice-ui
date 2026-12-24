@@ -5,13 +5,18 @@ const LOGO_SRC = "/images/logo-dark.png";
 const LOGO_MODE = "icon";
 const LOGO_HEIGHT = 28;
 
-const NAV_LINKS = ["Solutions", "Features", "Pricing", "Learn"];
+const NAV_LINKS = [
+  ["Solutions", "solutions"],
+  ["Features", "features"],
+  ["Pricing", "lead-packages"],
+  ["Learn", "how-it-works"],
+];
 
 const LINK_CLASS =
-  "group relative rounded-full px-4 py-2 text-sm font-medium text-[#A1A1AA] transition-colors hover:text-white";
+  "group relative whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium text-[#A1A1AA] transition-colors hover:text-white";
 
 const MOBILE_LINK_CLASS =
-  "rounded-xl px-3 py-2.5 text-sm font-medium text-[#A1A1AA] transition-colors hover:bg-white/[0.05] hover:text-white";
+  "flex w-full items-center rounded-xl px-3 py-2.5 text-sm font-medium text-[#A1A1AA] transition-colors hover:bg-white/[0.05] hover:text-white";
 
 function Navbar() {
   const [open, setOpen] = useState(false);
@@ -33,20 +38,23 @@ function Navbar() {
     };
   }, []);
 
+  /* Offset hash navigation so the fixed navbar does not cover section tops. */
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
+
   const closeMenus = () => {
     setOpen(false);
   };
 
   return (
     <header
-      className={
-        "fixed inset-x-0 top-0 z-[100] px-4 transition-all duration-300 sm:px-6 " +
-        (scrolled ? "pt-3" : "pt-3 sm:pt-5")
-      }
+      className="fixed inset-x-0 top-0 z-[100] px-3 pt-3 transition-all duration-300 sm:px-6"
     >
       <div
         className={
-          "mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 rounded-2xl px-4 transition-all duration-300 sm:px-5 " +
+          "mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-3 rounded-2xl px-3 transition-all duration-300 sm:px-5 lg:grid lg:h-[68px] lg:grid-cols-[1fr_auto_1fr] lg:gap-4 " +
           (scrolled
             ? "border border-white/10 bg-[#050505] shadow-[0_18px_50px_rgba(0,0,0,0.65)]"
             : "border border-white/[0.06] bg-[#050505]/80 backdrop-blur-md")
@@ -60,7 +68,7 @@ function Navbar() {
           href="/"
           aria-label="Fexa Agents home"
           onClick={closeMenus}
-          className="flex shrink-0 items-center gap-2"
+          className="flex min-w-0 shrink-0 items-center gap-2 justify-self-start"
         >
           {LOGO_SRC ? (
             <img
@@ -88,7 +96,7 @@ function Navbar() {
         ================================================= */}
 
         <nav
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center justify-self-center gap-1 lg:flex"
           aria-label="Primary"
         >
           <a href="/ai-voice" className={LINK_CLASS}>
@@ -96,8 +104,8 @@ function Navbar() {
             <span className="absolute inset-x-4 -bottom-0.5 h-px origin-left scale-x-0 bg-gradient-to-r from-[#D1F238] to-transparent transition-transform duration-300 group-hover:scale-x-100" />
           </a>
 
-          {NAV_LINKS.map((link) => (
-            <a key={link} href="#" className={LINK_CLASS}>
+          {NAV_LINKS.map(([link, id]) => (
+            <a key={link} href={`/ai-voice#${id}`} className={LINK_CLASS}>
               {link}
               <span className="absolute inset-x-4 -bottom-0.5 h-px origin-left scale-x-0 bg-gradient-to-r from-[#D1F238] to-transparent transition-transform duration-300 group-hover:scale-x-100" />
             </a>
@@ -108,7 +116,7 @@ function Navbar() {
             RIGHT SIDE
         ================================================= */}
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center justify-self-end gap-4 lg:flex">
           <a
             href="/superadmin"
             className="hidden items-center gap-1.5 text-xs font-medium text-[#A1A1AA] transition-colors hover:text-white lg:inline-flex"
@@ -139,7 +147,7 @@ function Navbar() {
 
         <button
           type="button"
-          className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-white transition-colors hover:bg-white/[0.08] md:hidden"
+          className="grid h-10 w-10 shrink-0 place-items-center justify-self-end rounded-xl border border-white/10 bg-white/[0.04] text-white transition-colors hover:bg-white/[0.08] lg:hidden"
           onClick={() => setOpen((value) => !value)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -155,14 +163,15 @@ function Navbar() {
 
       <div
         id="mobile-menu"
+        inert={open ? undefined : ""}
         className={
-          "mx-auto mt-2 max-w-[1200px] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#050505] shadow-[0_30px_80px_rgba(0,0,0,0.7)] transition-all duration-300 md:hidden " +
+          "mx-auto mt-2 w-full max-w-[1280px] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#050505] shadow-[0_30px_80px_rgba(0,0,0,0.7)] transition-all duration-300 lg:hidden " +
           (open
-            ? "max-h-[calc(100vh-110px)] opacity-100"
+            ? "max-h-[calc(100dvh-110px)] opacity-100"
             : "pointer-events-none max-h-0 border-transparent opacity-0")
         }
       >
-        <div className="max-h-[calc(100vh-110px)] space-y-1 overflow-y-auto p-4">
+        <div className="max-h-[calc(100dvh-110px)] space-y-1 overflow-y-auto p-4">
           {/* AI Voice */}
           <a
             href="/ai-voice"
@@ -174,10 +183,10 @@ function Navbar() {
 
           {/* Links */}
           <div className="grid gap-1 border-t border-white/[0.06] pt-2">
-            {NAV_LINKS.map((link) => (
+            {NAV_LINKS.map(([link, id]) => (
               <a
                 key={link}
-                href="#"
+                href={`/ai-voice#${id}`}
                 onClick={closeMenus}
                 className={MOBILE_LINK_CLASS}
               >

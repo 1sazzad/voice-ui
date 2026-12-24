@@ -4,22 +4,28 @@ import { useCases } from "../data/voiceData";
 
 const UseCases = () => {
   return (
-    <section className="voice-usecases">
+    <section id="solutions" className="voice-usecases">
       <VoiceSectionTitle eyebrow="USE CASES">
-        One Voice AI Handle Every Business & Customer
+        One AI Voice Agent for Every Business
       </VoiceSectionTitle>
 
       <div className="usecases-grid">
-        {useCases.map(({ slug, title, description, image }) => (
+        {useCases.map(({ slug, title, description, image, icon: Icon }) => (
           <a
             href={`/ai-voice/use-cases/${slug}`}
             className="usecase-card"
             key={slug}
           >
             <div
-              className="usecase-image"
-              style={{ backgroundImage: `url(${image})` }}
-            />
+              className={`usecase-image${image ? "" : " usecase-image--fallback"}`}
+              style={image ? { backgroundImage: `url(${image})` } : undefined}
+            >
+              {!image && Icon ? (
+                <span className="usecase-fallback-icon" aria-hidden="true">
+                  <Icon size={32} strokeWidth={1.7} />
+                </span>
+              ) : null}
+            </div>
             <div className="usecase-body">
               <h3>{title}</h3>
               <p>{description}</p>

@@ -145,7 +145,7 @@ const HowItWorks = () => {
   };
 
   return (
-    <section className="how-section hw" ref={sectionRef}>
+    <section id="how-it-works" className="how-section hw" ref={sectionRef}>
       <VoiceSectionTitle eyebrow="HOW IT WORKS">
         Go Live in Minutes. Convert Around the Clock.
       </VoiceSectionTitle>

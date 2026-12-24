@@ -248,7 +248,7 @@ const VoiceWidget = () => {
 
   return (
     <div
-      className="voice-widget mx-auto !rounded-[28px] !border !border-[#27272A] !bg-[#111111] !bg-none !text-white !shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+      className="voice-widget"
       ref={rootRef}
     >
       <div className="voice-widget-header !border-b !border-[#27272A]">
@@ -278,7 +278,7 @@ const VoiceWidget = () => {
               : "!border-[#D1F238]/30 !bg-[#D1F238]/10"
           }`}
         >
-          <Bot size={42} />
+          <Bot size={36} />
         </div>
 
         <div className="voice-agent-name">

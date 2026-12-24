@@ -18,6 +18,11 @@ const worksText =
 const checks = ["Free trial", "No credit card required", "Flexible pricing"];
 const blank = (label) => ({ label, value: "——" });
 
+export const demoVideo = {
+  src: "/videos/voice-demo.mp4",
+  poster: "/images/voice-demo-poster.jpg",
+};
+
 export const useCases = [
   {
     slug: "ecommerce-stores",
@@ -28,7 +33,7 @@ export const useCases = [
       headline: "Turn product inquiries into purchases",
       text: "AI-powered product discovery, recommendations, and instant customer support.",
       points: checks,
-      video: { src: "/videos/ecommerce.mp4", poster: "/images/usecases/ecommerce.png" },
+      video: demoVideo,
       worksText,
       channel: "WebRTC",
       scenario: "Product inquiry",
@@ -54,12 +59,12 @@ export const useCases = [
     slug: "service-businesses",
     title: "Service Businesses",
     description: "Answer questions, book appointments",
-    image: "/images/usecases/service.png",
+    image: "/images/usecases/ecommerce.png",
     demo: {
       headline: "Never miss a customer call",
       text: "Answer questions, quote prices and book appointments around the clock.",
       points: checks,
-      video: { poster: "/images/usecases/service.png" },
+      video: { poster: "/images/usecases/ecommerce.png" },
       worksText,
       channel: "WebRTC",
       scenario: "Appointment booking",
@@ -85,12 +90,12 @@ export const useCases = [
     slug: "healthcare-clinics",
     title: "Healthcare & Clinics",
     description: "Schedule appointments, provide info",
-    image: "/images/usecases/healthcare.png",
+    image: "/images/usecases/service.png",
     demo: {
       headline: "Smarter patient communication",
       text: "Schedule appointments and share clinic information without tying up your front desk.",
       points: checks,
-      video: { poster: "/images/usecases/healthcare.png" },
+      video: { poster: "/images/usecases/service.png" },
       worksText,
       channel: "WebRTC",
       scenario: "Clinic appointment",
@@ -118,12 +123,12 @@ export const useCases = [
     slug: "real-estate",
     title: "Real Estate",
     description: "Share listings and property details",
-    image: "/images/usecases/realestate.png",
+    image: "/images/usecases/healthcare.png",
     demo: {
       headline: "Showcase listings by voice",
       text: "Share listings, answer property questions and schedule viewings instantly.",
       points: checks,
-      video: { poster: "/images/usecases/realestate.png" },
+      video: { poster: "/images/usecases/healthcare.png" },
       worksText,
       channel: "WebRTC",
       scenario: "Property inquiry",

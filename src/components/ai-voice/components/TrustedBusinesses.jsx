@@ -2,6 +2,7 @@ import React from "react";
 import * as Fa from "react-icons/fa";
 import * as Fa6 from "react-icons/fa6";
 import * as Fc from "react-icons/fc";
+import { RiOpenaiFill } from "react-icons/ri";
 import * as Si from "react-icons/si";
 
 /* Microsoft er official 4-colour logo (nijer SVG) */
@@ -33,7 +34,7 @@ const logos = [
   { name: "Microsoft", Icon: MicrosoftLogo },
   {
     name: "Amazon",
-    Icon: Fa.FaAmazon || Si.SiAmazon || makeFallback("A", "#FF9900"),
+    Icon: Fa.FaAmazon || makeFallback("A", "#FF9900"),
     color: "#FF9900",
   },
   {
@@ -53,12 +54,12 @@ const logos = [
   },
   {
     name: "Salesforce",
-    Icon: Fa.FaSalesforce || Si.SiSalesforce || makeFallback("S", "#00A1E0"),
+    Icon: Fa.FaSalesforce || makeFallback("S", "#00A1E0"),
     color: "#00A1E0",
   },
   {
     name: "OpenAI",
-    Icon: Si.SiOpenai || makeFallback("O", "#FFFFFF"),
+    Icon: RiOpenaiFill,
     color: "#FFFFFF",
   },
 ];

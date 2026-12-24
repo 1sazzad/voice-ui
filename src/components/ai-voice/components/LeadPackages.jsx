@@ -182,7 +182,7 @@ const LeadPackages = () => {
   }, []);
 
   return (
-    <section className="pk" ref={ref}>
+    <section id="lead-packages" className="pk" ref={ref}>
       <VoiceSectionTitle eyebrow="LEAD PACKAGES">
         Choose Your Lead Package. Start Growing Today.
       </VoiceSectionTitle>

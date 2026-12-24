@@ -30,8 +30,7 @@ const UseCaseVideo = ({ src, poster, title }) => {
 
   const play = () => {
     if (!ref.current) return;
-    ref.current.play();
-    setPlaying(true);
+    ref.current.play().catch(() => setPlaying(false));
   };
 
   return (
@@ -47,11 +46,12 @@ const UseCaseVideo = ({ src, poster, title }) => {
           preload="metadata"
           playsInline
           controls={playing}
+          onPlay={() => setPlaying(true)}
           onEnded={() => setPlaying(false)}
           aria-label={`${title} video`}
         />
       )}
-      {!playing && (
+      {src && !playing && (
         <button className="ucd-play" onClick={play} aria-label="Play video">
           <Play size={28} fill="currentColor" />
         </button>
